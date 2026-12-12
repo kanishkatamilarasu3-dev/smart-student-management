@@ -1,0 +1,286 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EduManage - Analytics</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    background: #f4f6fc;
+    color: #202b45;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+    width: 250px;
+    height: 100vh;
+    position: fixed;
+    top: 0;
+    left: 0;
+    padding: 30px 20px;
+    background: #192642;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    z-index: 1000;
+}
+
+.sidebar h2 {
+    font-size: 23px;
+    margin-bottom: 45px;
+}
+
+.menu-title {
+    font-size: 11px;
+    color: #8796b5;
+    letter-spacing: 2px;
+    margin-bottom: 18px;
+}
+
+.sidebar > a {
+    display: block;
+    text-decoration: none;
+    color: #c5cde0;
+    padding: 15px;
+    margin-bottom: 9px;
+    border-radius: 9px;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.sidebar > a:hover,
+.sidebar > a.active {
+    background: #405a91;
+    color: white;
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+    font-size: 12px;
+    color: #aab6ce;
+    line-height: 2;
+}
+
+/* MAIN CONTENT */
+
+.main {
+    margin-left: 250px;
+    width: calc(100% - 250px);
+    min-height: 100vh;
+    padding: 35px 40px;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-bottom: 35px;
+}
+
+header h1 {
+    font-size: 29px;
+    font-weight: 700;
+}
+
+header p {
+    margin-top: 9px;
+    color: #8993a8;
+    font-size: 14px;
+}
+
+/* ANALYTICS GRID */
+
+.analytics-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
+    width: 100%;
+}
+
+.chart-card {
+    background: white;
+    padding: 28px;
+    border-radius: 14px;
+    border: 1px solid #edf0f6;
+    box-shadow: 0 4px 15px rgba(30,50,90,0.04);
+    min-width: 0;
+    transition: 0.3s;
+}
+
+.chart-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 22px rgba(30,50,90,0.08);
+}
+
+.chart-card h2 {
+    font-size: 18px;
+    margin-bottom: 25px;
+}
+
+.chart-card canvas {
+    width: 100% !important;
+    max-height: 330px;
+}
+
+/* TABLET */
+
+@media (max-width: 1100px) {
+    .main {
+        padding: 30px 25px;
+    }
+
+    .analytics-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* SMALL TABLET */
+
+@media (max-width: 900px) {
+    .sidebar {
+        width: 210px;
+        padding: 25px 15px;
+    }
+
+    .sidebar h2 {
+        font-size: 20px;
+    }
+
+    .main {
+        margin-left: 210px;
+        width: calc(100% - 210px);
+        padding: 25px 20px;
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 650px) {
+    .sidebar {
+        position: relative;
+        width: 100%;
+        height: auto;
+        padding: 18px;
+    }
+
+    .sidebar h2 {
+        font-size: 21px;
+        margin-bottom: 20px;
+    }
+
+    .menu-title {
+        margin-bottom: 10px;
+    }
+
+    .sidebar > a {
+        display: inline-block;
+        padding: 11px 12px;
+        margin: 3px 2px;
+        font-size: 12px;
+    }
+
+    .main {
+        margin-left: 0;
+        width: 100%;
+        padding: 22px 16px;
+    }
+
+    header h1 {
+        font-size: 25px;
+    }
+
+    .analytics-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .chart-card {
+        padding: 20px 15px;
+    }
+
+    .chart-card h2 {
+        font-size: 16px;
+    }
+
+    .sidebar-bottom {
+        display: none;
+    }
+}
+
+/* SMALL MOBILE */
+
+@media (max-width: 380px) {
+    .sidebar {
+        padding: 15px 10px;
+    }
+
+    .sidebar > a {
+        padding: 10px 8px;
+        font-size: 11px;
+    }
+
+    .main {
+        padding: 18px 12px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="sidebar">
+    <h2>🎓 EduManage</h2>
+    <p class="menu-title">MAIN MENU</p>
+
+    <a href="index.html">▦ Dashboard</a>
+    <a href="students.html">👨‍🎓 Students</a>
+    <a href="add-student.html">➕ Add Student</a>
+    <a class="active" href="analytics.html">📊 Analytics</a>
+</div>
+
+<div class="main">
+
+    <header>
+        <div>
+            <h1>Performance Analytics</h1>
+            <p>Analyze student academic performance.</p>
+        </div>
+    </header>
+
+    <div class="analytics-grid">
+
+        <div class="chart-card">
+            <h2>Student Marks</h2>
+            <canvas id="marksChart"></canvas>
+        </div>
+
+        <div class="chart-card">
+            <h2>Pass vs Fail</h2>
+            <canvas id="passChart"></canvas>
+        </div>
+
+    </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="js/script.js"></script>
+
+</body>
+</html>
